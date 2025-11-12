@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.13;
+
+contract StudentContract {
+    // Structure
+    struct Student {
+        string name;
+        uint256 rollno;
+    }
+
+    // Array of Students
+    Student[] public studentarr;
+
+    // Function to add a student
+    function addstudents(string memory name, uint256 rollno) public {
+        // Check if roll number already exists
+        for (uint256 i = 0; i < studentarr.length; i++) {
+            if (studentarr[i].rollno == rollno) {
+                revert("This roll number already exists");
+            }
+        }
+        // Add new student
+        studentarr.push(Student(name, rollno));
+    }
+
+    // Function to get total number of students
+    function getstudentlength() public view returns (uint256) {
+        return studentarr.length;
+    }
+
+    // Function to display all students
+    function displayAllstudent() public view returns (Student[] memory) {
+        return studentarr;
+    }
+
+    // Function to get a student by index
+    function getstudentbyIndex(uint256 idx) public view returns (Student memory) {
+        require(idx < studentarr.length, "Index out of bound");
+        return studentarr[idx];
+    }
+
+    // Fallback functions
+    fallback() external payable {}
+    receive() external payable {}
+}
